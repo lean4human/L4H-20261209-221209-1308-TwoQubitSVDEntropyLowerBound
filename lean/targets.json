@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221209-1308-TwoQubitSVDEntropyLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\psi_1,\\psi_2\\in\\mathbb C^2\\otimes\\mathbb C^2$ be unit pure states and let $\\rho_A^j=\\operatorname{Tr}_B(|\\psi_j\\rangle\\langle\\psi_j|)$ for $j=1,2$. Set $T_A=\\operatorname{Tr}_B(|\\psi_1\\rangle\\langle\\psi_2|)$. For $T_A\\ne 0$, define\n\n$$D_A=\\sqrt{T_A^\\dagger T_A}, \\qquad \\rho_A^{1|2}=\\frac{D_A}{\\operatorname{Tr}D_A}.$$\n\nWrite $S(\\rho)=-\\sum_i\\lambda_i\\log\\lambda_i$ for the von Neumann entropy of a density matrix with eigenvalues $\\lambda_i$, using the natural logarithm and the convention $0\\log 0=0$. Does every such pair satisfy\n\n$$S(\\rho_A^{1|2})\\ge \\min\\{S(\\rho_A^1),S(\\rho_A^2)\\}\\,?$$",
+          "title": "SVD entanglement entropy lower bound for two qubits",
+          "value": "The bound controls the entanglement of a transition by the smaller of the entanglement entropies of its two pure states. The paper reports violations in higher local dimension."
+        },
+        "zh": {
+          "statement": "设 $\\psi_1,\\psi_2\\in\\mathbb C^2\\otimes\\mathbb C^2$ 为单位纯态，令 $\\rho_A^j=\\operatorname{Tr}_B(|\\psi_j\\rangle\\langle\\psi_j|)$（$j=1,2$），并令 $T_A=\\operatorname{Tr}_B(|\\psi_1\\rangle\\langle\\psi_2|)$。当 $T_A\\ne 0$ 时定义\n\n$$D_A=\\sqrt{T_A^\\dagger T_A}, \\qquad \\rho_A^{1|2}=\\frac{D_A}{\\operatorname{Tr}D_A}.$$\n\n设 $\\lambda_i$ 为密度矩阵 $\\rho$ 的特征值，其冯诺依曼熵记为 $S(\\rho)=-\\sum_i\\lambda_i\\log\\lambda_i$，其中采用自然对数并约定 $0\\log 0=0$。任意这样的纯态对是否都满足\n\n$$S(\\rho_A^{1|2})\\ge \\min\\{S(\\rho_A^1),S(\\rho_A^2)\\}\\,?$$",
+          "title": "双量子比特的奇异值分解纠缠熵下界",
+          "value": "这个下界用两个纯态中较小的纠缠熵约束跃迁的纠缠熵。论文报告了更高局部维数下的反例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arthur J. Parzygnat",
+          "Tadashi Takayanagi",
+          "Yusuke Taki",
+          "Zixia Wei"
+        ],
+        "locator": "arXiv:2307.06531v2, §3.3, printed p. 20 (PDF p. 21), and Fig. 8, printed p. 21 (PDF p. 22). See §3.4, Eq. (3.38), printed p. 22 (PDF p. 23), for the same question on the other subsystem.",
+        "path": "README.md",
+        "prior_credit": "Parzygnat, Takayanagi, Taki and Wei give Haar-sampling evidence in §3.3 and Fig. 8. Their proof in §3.4 establishes Eq. (3.37) for the local-unitary family in Eqs. (3.29)–(3.31). TrureTuring proves the full two-qubit bound in D5.S3.Quantum.Information.TwoQubitSVDEntropyLowerBound.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "882e86373d69196fb429116a1e63301261763a3e",
+        "sha256": "702db9175208f889b0ca6aba0879e74cb9634160d227959b588365d9b444c86b"
+      },
+      "state": "preparing",
+      "target_digest": "2d9292134481514a67ebe35347a1aac5d558f0a55f4620e05fedc308ac36393a"
+    }
+  }
 }
