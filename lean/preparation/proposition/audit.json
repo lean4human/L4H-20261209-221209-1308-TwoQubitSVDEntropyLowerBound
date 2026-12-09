@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank-one arrays and identical pure states satisfy the domain conditions when the reduced transition is nonzero.",
+      "clause": "unit-two-qubit-pairs",
+      "conclusion": "Every pair in this domain is tested against the stated ordinary-marginal minimum on subsystem A.",
+      "definitions": "The product basis identifies two-qubit vectors with complex 2 by 2 arrays and identifies their squared norm with the real trace of the coefficient Gram matrix.",
+      "dependencies": "Fin 2 fixes both subsystem sizes. The real part of the complex matrix trace in twoQubitSVDFrobeniusSq equals the sum of squared moduli.",
+      "hypotheses": "Each array has squared Frobenius norm one. The following antecedent further requires the partial trace of the cross outer product to be nonzero.",
+      "nonvacuity": "Taking both arrays to be the matrix unit E00 gives two unit vectors and reduced transition E00.",
+      "quantifiers": "The two universally quantified complex matrices range independently over all coefficient arrays of two-qubit vectors in fixed product bases.",
+      "scope_and_credit": "Parzygnat, Takayanagi, Taki and Wei pose the qubit bound in §3.3. The target allows unequal marginal entropies and both independent inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Product inputs can have a zero eigenvalue, and a maximally entangled input has both eigenvalues equal to one half.",
+      "clause": "ordinary-marginals",
+      "conclusion": "The two ordinary entanglement entropies enter the same minimum as the marginal entropies on the horizontal axis of Fig. 8.",
+      "definitions": "The same-state reduced transition computes the marginal on subsystem A by tracing the outer product over subsystem B, yielding XX† or YY† in the product bases.",
+      "dependencies": "The same-state partial trace sums diagonal blocks over the second index of the positive semidefinite outer product. The corresponding certificate supplies Hermiticity to the entropy.",
+      "hypotheses": "Unit Frobenius norm gives each same-state marginal trace one. Positive semidefiniteness follows from the partial trace of a pure-state outer product.",
+      "nonvacuity": "Using the coefficient array I divided by the square root of two for both inputs gives both marginals I divided by two and a nonzero transition.",
+      "quantifiers": "For each universally quantified pair, the two inputs separately instantiate the same operation on their own coefficient arrays.",
+      "scope_and_credit": "The paper defines pure-state marginals in Eq. (1.5) and uses ordinary marginal entropies on subsystem A in Fig. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero reduced transitions are outside the domain. Nonzero rank-one reductions and orthogonal pairs with nonzero reduction remain in the domain.",
+      "clause": "nonzero-reduced-transition",
+      "conclusion": "For a nonzero reduced transition the positive square root of its Gram matrix has positive trace, so the SVD density in the inequality is defined.",
+      "definitions": "The reduction sums X(i,k) times the conjugate of Y(j,k) over the second factor, so the unnormalized transition is XY†.",
+      "dependencies": "Matrix.vecMulVec builds the cross outer product using entrywise conjugation of the second array. The sum over Fin 2 implements the partial trace.",
+      "hypotheses": "The antecedent twoQubitSVDReducedTransition A B ≠ 0 applies even when the vectors have zero inner product.",
+      "nonvacuity": "The product states |00⟩ and |10⟩ are orthogonal and yield the nonzero reduced transition |0⟩⟨1|.",
+      "quantifiers": "For every ordered pair of unit state vectors, the nonzero test applies to the reduced transition formed from that pair.",
+      "scope_and_credit": "Equation (2.4) and the next line allow the unnormalized nonzero reduction after cancellation of the overlap in Eq. (2.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero rank-one transition has one positive singular value. The normalized density then has eigenvalues one and zero.",
+      "clause": "normalized-svd-density",
+      "conclusion": "The entropy on the transition side is the entropy of the trace-normalized positive square root.",
+      "definitions": "CFC.sqrt takes the positive square root of T†T, then inverse real trace scaling gives the density matrix in Eq. (2.1).",
+      "dependencies": "Mathlib continuous functional calculus supplies the positive square root, and the positive semidefinite scaling certificate gives Hermiticity.",
+      "hypotheses": "The transition is nonzero, so its Gram matrix and positive square root are nonzero. The trace of this positive semidefinite square root is positive and real.",
+      "nonvacuity": "For identical product states |00⟩ the reduction is E00, which is already the positive square root of its Gram matrix and has trace one.",
+      "quantifiers": "For each admissible pair, the definition applies to its single reduced transition on the chosen subsystem.",
+      "scope_and_credit": "The paper gives the square-root construction in §2.1, Eq. (2.1). The same section introduces Rényi variants as separate definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The convention for the zero-eigenvalue term includes singular densities. Repeated eigenvalues contribute according to their multiplicities.",
+      "clause": "spectral-entropy",
+      "conclusion": "All three terms in the comparison use the same von Neumann entropy, with the ordinary marginals in the minimum.",
+      "definitions": "By spectral calculus the eigenvalue sum equals −Tr(ρ log ρ). Real.negMulLog uses the real natural logarithm and gives zero at eigenvalue zero.",
+      "dependencies": "Mathlib Hermitian eigenvalues give the real spectrum. The dot-isHermitian certificates choose the type of eigenvalue input for Real.negMulLog.",
+      "hypotheses": "The same-state marginals are positive semidefinite with unit trace, as is the normalized SVD density under the nonzero-transition antecedent.",
+      "nonvacuity": "The identical product pair yields densities with eigenvalues one and zero, so every term is defined and evaluates to entropy zero.",
+      "quantifiers": "The finite sum runs over the two real eigenvalues with multiplicity for each of the three relevant Hermitian density matrices.",
+      "scope_and_credit": "Equation (2.2) defines the von Neumann entropy of the SVD density. The numerical and local-unitary comparisons use the same entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted by the weak inequality. The product-state boundary is included and the transition on the chosen subsystem must be nonzero.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The encoded order reads min of the input marginal entropies ≤ the SVD entropy, which is the lower bound asserted in the source question.",
+      "definitions": "The left operand of the Lean less-than-or-equal relation is the minimum of the two ordinary entropies. The right operand is the entropy of the normalized SVD density.",
+      "dependencies": "The target uses the explicit Mathlib definitions of marginal reduction, positive square root and spectral entropy. The later solution cites the separately pinned TrureTuring theorem.",
+      "hypotheses": "The only restrictions are local dimension two, unit norm for each state and nonzero reduction on the chosen subsystem. No relation between the two ordinary entropies is required.",
+      "nonvacuity": "For equal product input states with reduction E00 all three entropies vanish, giving an admissible equality instance.",
+      "quantifiers": "The proposed inequality is universally quantified over both input pure states, with unit norm and the nonzero reduced transition as antecedents.",
+      "scope_and_credit": "The four paper authors pose the general qubit problem in §3.3 and Eq. (3.38) with relabeled factors. Their Eq. (3.37) proves the local-unitary case. TrureTuring supplies the later full Lean result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1405a563da34f0f600a8cdab7cd5963dcbe757a0dea94028aaf9b47c41c98216",
+  "repository": "lean4human/L4H-20261209-221209-1308-TwoQubitSVDEntropyLowerBound",
+  "reviewer_operation": "site-review-HcW_-Nb-TvZL58KGR_m74d7-7AC5f6s2Ivq8gwbJe7Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and its definitions and assumptions together specify all pairs of unit two-qubit pure states for which the chosen reduced transition is nonzero. The six anchored clauses cover both norm hypotheses, both ordinary marginals, the reduced transition and its nonzero antecedent, square-root normalization, spectral entropy and the universal lower-bound direction. Equations (2.1), (2.2) and (2.4), §3.3 and Fig. 8 agree with these obligations. Equation (3.38) repeats the question on the other subsystem through factor relabeling. The preceding local-unitary proof in Eq. (3.37) and the large-dimension probability question in Fig. 8 have their own scopes.",
+  "source_digest": "702db9175208f889b0ca6aba0879e74cb9634160d227959b588365d9b444c86b",
+  "target_id": "proposition"
+}
