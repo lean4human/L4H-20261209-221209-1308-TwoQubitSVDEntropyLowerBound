@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\psi_1,\\psi_2\\in\\mathbb C^2\\otimes\\mathbb C^2$ be unit pure states",
+      "id": "unit-two-qubit-pairs",
+      "lean_fragment": "  ∀ (A B : Matrix (Fin 2) (Fin 2) ℂ),\n    twoQubitSVDFrobeniusSq A = 1 →\n    twoQubitSVDFrobeniusSq B = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_A^j=\\operatorname{Tr}_B(|\\psi_j\\rangle\\langle\\psi_j|)$ for $j=1,2$",
+      "id": "ordinary-marginals",
+      "lean_fragment": "    min\n      (twoQubitSVDEntropy (twoQubitSVDReducedDensity_posSemidef A).isHermitian)\n      (twoQubitSVDEntropy (twoQubitSVDReducedDensity_posSemidef B).isHermitian)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $T_A=\\operatorname{Tr}_B(|\\psi_1\\rangle\\langle\\psi_2|)$. For $T_A\\ne 0$, define",
+      "id": "nonzero-reduced-transition",
+      "lean_fragment": "  let joint := Matrix.vecMulVec (Function.uncurry A) (star (Function.uncurry B))\n  fun i j => ∑ k : Fin 2, joint (i, k) (j, k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D_A=\\sqrt{T_A^\\dagger T_A}, \\qquad \\rho_A^{1|2}=\\frac{D_A}{\\operatorname{Tr}D_A}.$$",
+      "id": "normalized-svd-density",
+      "lean_fragment": "  ((CFC.sqrt (Tᴴ * T)).trace.re)⁻¹ • CFC.sqrt (Tᴴ * T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S(\\rho)=-\\sum_i\\lambda_i\\log\\lambda_i$ for the von Neumann entropy of a density matrix with eigenvalues $\\lambda_i$, using the natural logarithm and the convention $0\\log 0=0$.",
+      "id": "spectral-entropy",
+      "lean_fragment": "  ∑ i, Real.negMulLog (h.eigenvalues i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such pair satisfy\n\n$$S(\\rho_A^{1|2})\\ge \\min\\{S(\\rho_A^1),S(\\rho_A^2)\\}\\,?$$",
+      "id": "universal-lower-bound",
+      "lean_fragment": "    twoQubitSVDReducedTransition A B ≠ 0 →\n    min\n      (twoQubitSVDEntropy (twoQubitSVDReducedDensity_posSemidef A).isHermitian)\n      (twoQubitSVDEntropy (twoQubitSVDReducedDensity_posSemidef B).isHermitian) ≤\n      twoQubitSVDEntropy\n        (twoQubitSVDDensity_posSemidef (twoQubitSVDReducedTransition A B)).isHermitian",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-882e86373d69196fb429116a1e63301261763a3e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the all-pairs question as a matrix inequality using the partial trace, the normalized positive square root and spectral von Neumann entropy.",
+      "credit": "Arthur J. Parzygnat, Tadashi Takayanagi, Yusuke Taki and Zixia Wei pose the bound in arXiv:2307.06531v2 §3.3 and Eq. (3.38). They prove a local-unitary special case in Eq. (3.37). TrureTuring supplies the later full Lean proof.",
+      "motivation": "The question asks whether the entropy of a two-qubit pure-state transition is bounded below by the smaller of the two ordinary input entanglement entropies.",
+      "statement": "Let $\\psi_1,\\psi_2\\in\\mathbb C^2\\otimes\\mathbb C^2$ be unit pure states and let $\\rho_A^j=\\operatorname{Tr}_B(|\\psi_j\\rangle\\langle\\psi_j|)$ for $j=1,2$. Set $T_A=\\operatorname{Tr}_B(|\\psi_1\\rangle\\langle\\psi_2|)$. For $T_A\\ne 0$, define\n\n$$D_A=\\sqrt{T_A^\\dagger T_A}, \\qquad \\rho_A^{1|2}=\\frac{D_A}{\\operatorname{Tr}D_A}.$$\n\nWrite $S(\\rho)=-\\sum_i\\lambda_i\\log\\lambda_i$ for the von Neumann entropy of a density matrix with eigenvalues $\\lambda_i$, using the natural logarithm and the convention $0\\log 0=0$. Does every such pair satisfy\n\n$$S(\\rho_A^{1|2})\\ge \\min\\{S(\\rho_A^1),S(\\rho_A^2)\\}\\,?$$",
+      "title": "SVD entanglement entropy lower bound for two qubits"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用偏迹、按迹归一化的正平方根及谱冯诺依曼熵刻画所有满足条件的单位纯态对上的下界。",
+      "credit": "Arthur J. Parzygnat、Tadashi Takayanagi、Yusuke Taki 和 Zixia Wei 在 arXiv:2307.06531v2 第 3.3 节和式 (3.38) 提出问题，并在式 (3.37) 证明局域酉特例。TrureTuring 随后给出完整 Lean 证明。",
+      "motivation": "这个问题考察双量子比特纯态跃迁的奇异值分解纠缠熵是否总由两个输入态普通纠缠熵中较小者从下方约束。",
+      "statement": "设 $\\psi_1,\\psi_2\\in\\mathbb C^2\\otimes\\mathbb C^2$ 为单位纯态，令 $\\rho_A^j=\\operatorname{Tr}_B(|\\psi_j\\rangle\\langle\\psi_j|)$（$j=1,2$），并令 $T_A=\\operatorname{Tr}_B(|\\psi_1\\rangle\\langle\\psi_2|)$。当 $T_A\\ne 0$ 时定义\n\n$$D_A=\\sqrt{T_A^\\dagger T_A}, \\qquad \\rho_A^{1|2}=\\frac{D_A}{\\operatorname{Tr}D_A}.$$\n\n设 $\\lambda_i$ 为密度矩阵 $\\rho$ 的特征值，其冯诺依曼熵记为 $S(\\rho)=-\\sum_i\\lambda_i\\log\\lambda_i$，其中采用自然对数并约定 $0\\log 0=0$。任意这样的纯态对是否都满足\n\n$$S(\\rho_A^{1|2})\\ge \\min\\{S(\\rho_A^1),S(\\rho_A^2)\\}\\,?$$",
+      "title": "双量子比特的奇异值分解纠缠熵下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221209-1308-TwoQubitSVDEntropyLowerBound",
+  "review_scope": {
+    "boundary_cases": "The condition T_A ≠ 0 ensures positive normalization. Orthogonal pairs are allowed when the reduction is nonzero. Zero eigenvalues contribute zero and equality is allowed.",
+    "correspondence": {
+      "conclusion": "The SVD entropy on the chosen subsystem is greater than or equal to the minimum of the two input marginal entropies on that subsystem.",
+      "correspondence": "Product-basis coefficients identify state vectors with the quantified complex matrices. The second-index sum takes the partial trace and the entropy reads the corresponding real eigenvalues.",
+      "definitions": "Equations (1.5), (2.1), (2.2) and (2.4) fix the ordinary marginals, the positive square-root normalization, the entropy and the unnormalized transition.",
+      "hypotheses": "Both local dimensions are two and both pure states have norm one. The reduced transition must be nonzero, including for orthogonal input vectors.",
+      "reviewer": "site-review-HcW_-Nb-TvZL58KGR_m74d7-7AC5f6s2Ivq8gwbJe7Q",
+      "scope": "This is the complete qubit question. Exchanging the two tensor factors supplies the other formulation. Fig. 8 separately asks about a large-dimension violation probability.",
+      "source_statement": "Section 3.3 and Fig. 8 pose the two-qubit lower bound on subsystem A. Section 3.4, Eq. (3.38), states the corresponding question on subsystem B."
+    },
+    "dependencies": "Target.lean imports Mathlib for the finite complex matrices, positive square root and Hermitian spectrum. The proposed proof has its own pinned TrureTuring import.",
+    "domains": "The proof obligation ranges over two independent 2 by 2 complex coefficient matrices with unit squared Frobenius norm and nonzero reduced transition on subsystem A.",
+    "nonvacuity": "The pair |00⟩, |00⟩ has unit norms, nonzero reduced transition E00 and entropy zero on all sides. The orthogonal pair |00⟩, |10⟩ also has nonzero reduction.",
+    "preparer": "site-publication-882e86373d69196fb429116a1e63301261763a3e",
+    "reviewer": "site-review-HcW_-Nb-TvZL58KGR_m74d7-7AC5f6s2Ivq8gwbJe7Q",
+    "source_sha256": "702db9175208f889b0ca6aba0879e74cb9634160d227959b588365d9b444c86b",
+    "target_digest": "2d9292134481514a67ebe35347a1aac5d558f0a55f4620e05fedc308ac36393a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arthur J. Parzygnat",
+      "Tadashi Takayanagi",
+      "Yusuke Taki",
+      "Zixia Wei"
+    ],
+    "locator": "arXiv:2307.06531v2, §3.3, printed p. 20 (PDF p. 21), and Fig. 8, printed p. 21 (PDF p. 22). See §3.4, Eq. (3.38), printed p. 22 (PDF p. 23), for the same question on the other subsystem.",
+    "path": "README.md",
+    "prior_credit": "Parzygnat, Takayanagi, Taki and Wei give Haar-sampling evidence in §3.3 and Fig. 8. Their proof in §3.4 establishes Eq. (3.37) for the local-unitary family in Eqs. (3.29)–(3.31). TrureTuring proves the full two-qubit bound in D5.S3.Quantum.Information.TwoQubitSVDEntropyLowerBound.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "882e86373d69196fb429116a1e63301261763a3e",
+    "sha256": "702db9175208f889b0ca6aba0879e74cb9634160d227959b588365d9b444c86b"
+  },
+  "source_digest": "702db9175208f889b0ca6aba0879e74cb9634160d227959b588365d9b444c86b",
+  "sources": {
+    "README.md": {
+      "sha256": "702db9175208f889b0ca6aba0879e74cb9634160d227959b588365d9b444c86b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/-- The squared Frobenius norm of a two-qubit coefficient matrix. -/\nnoncomputable def twoQubitSVDFrobeniusSq (A : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  RCLike.re (Aᴴ * A).trace\n\n/-- The partial trace of the outer product over the second qubit. -/\nnoncomputable def twoQubitSVDReducedTransition (A B : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  let joint := Matrix.vecMulVec (Function.uncurry A) (star (Function.uncurry B))\n  fun i j => ∑ k : Fin 2, joint (i, k) (j, k)\n\nprivate theorem twoQubitSVDReducedDensity_posSemidef (A : Matrix (Fin 2) (Fin 2) ℂ) :\n    (twoQubitSVDReducedTransition A A).PosSemidef := by\n  let joint := Matrix.vecMulVec (Function.uncurry A) (star (Function.uncurry A))\n  have hJoint : joint.PosSemidef :=\n    Matrix.posSemidef_vecMulVec_self_star (Function.uncurry A)\n  have hTrace : twoQubitSVDReducedTransition A A =\n      ∑ k : Fin 2, joint.submatrix (fun i => (i, k)) (fun i => (i, k)) := by\n    ext i j\n    simp [twoQubitSVDReducedTransition, joint, Matrix.sum_apply, Matrix.submatrix_apply]\n  rw [hTrace]\n  exact Matrix.posSemidef_sum _ (fun k _ => hJoint.submatrix (fun i => (i, k)))\n\n/-- Normalize the positive square root of the transition Gram matrix by its trace. -/\nnoncomputable def twoQubitSVDDensity (T : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  ((CFC.sqrt (Tᴴ * T)).trace.re)⁻¹ • CFC.sqrt (Tᴴ * T)\n\nprivate theorem twoQubitSVDDensity_posSemidef (T : Matrix (Fin 2) (Fin 2) ℂ) :\n    (twoQubitSVDDensity T).PosSemidef :=\n  let h := Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg (Tᴴ * T))\n  h.smul (inv_nonneg.mpr (Complex.nonneg_iff.mp h.trace_nonneg).1)\n\n/-- Spectral von Neumann entropy in natural logarithms. -/\nnoncomputable def twoQubitSVDEntropy {R : Matrix (Fin 2) (Fin 2) ℂ}\n    (h : R.IsHermitian) : ℝ :=\n  ∑ i, Real.negMulLog (h.eigenvalues i)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A B : Matrix (Fin 2) (Fin 2) ℂ),\n    twoQubitSVDFrobeniusSq A = 1 →\n    twoQubitSVDFrobeniusSq B = 1 →\n    twoQubitSVDReducedTransition A B ≠ 0 →\n    min\n      (twoQubitSVDEntropy (twoQubitSVDReducedDensity_posSemidef A).isHermitian)\n      (twoQubitSVDEntropy (twoQubitSVDReducedDensity_posSemidef B).isHermitian) ≤\n      twoQubitSVDEntropy\n        (twoQubitSVDDensity_posSemidef (twoQubitSVDReducedTransition A B)).isHermitian\n",
+    "state": "preparing",
+    "target_digest": "2d9292134481514a67ebe35347a1aac5d558f0a55f4620e05fedc308ac36393a"
+  },
+  "target_id": "proposition"
+}

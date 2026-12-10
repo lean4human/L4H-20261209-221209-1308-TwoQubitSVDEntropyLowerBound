@@ -24,6 +24,30 @@
           "value": "这个下界用两个纯态中较小的纠缠熵约束跃迁的纠缠熵。论文报告了更高局部维数下的反例。"
         }
       },
+      "review": {
+        "boundary_cases": "The condition T_A ≠ 0 ensures positive normalization. Orthogonal pairs are allowed when the reduction is nonzero. Zero eigenvalues contribute zero and equality is allowed.",
+        "correspondence": {
+          "conclusion": "The SVD entropy on the chosen subsystem is greater than or equal to the minimum of the two input marginal entropies on that subsystem.",
+          "correspondence": "Product-basis coefficients identify state vectors with the quantified complex matrices. The second-index sum takes the partial trace and the entropy reads the corresponding real eigenvalues.",
+          "definitions": "Equations (1.5), (2.1), (2.2) and (2.4) fix the ordinary marginals, the positive square-root normalization, the entropy and the unnormalized transition.",
+          "hypotheses": "Both local dimensions are two and both pure states have norm one. The reduced transition must be nonzero, including for orthogonal input vectors.",
+          "reviewer": "site-review-HcW_-Nb-TvZL58KGR_m74d7-7AC5f6s2Ivq8gwbJe7Q",
+          "scope": "This is the complete qubit question. Exchanging the two tensor factors supplies the other formulation. Fig. 8 separately asks about a large-dimension violation probability.",
+          "source_statement": "Section 3.3 and Fig. 8 pose the two-qubit lower bound on subsystem A. Section 3.4, Eq. (3.38), states the corresponding question on subsystem B."
+        },
+        "dependencies": "Target.lean imports Mathlib for the finite complex matrices, positive square root and Hermitian spectrum. The proposed proof has its own pinned TrureTuring import.",
+        "domains": "The proof obligation ranges over two independent 2 by 2 complex coefficient matrices with unit squared Frobenius norm and nonzero reduced transition on subsystem A.",
+        "evidence": {
+          "audit_sha256": "4bc093cb77a8a64ef269a51ad1a333581160010c1627f18b20dafb59442c5ea3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1405a563da34f0f600a8cdab7cd5963dcbe757a0dea94028aaf9b47c41c98216"
+        },
+        "nonvacuity": "The pair |00⟩, |00⟩ has unit norms, nonzero reduced transition E00 and entropy zero on all sides. The orthogonal pair |00⟩, |10⟩ also has nonzero reduction.",
+        "preparer": "site-publication-882e86373d69196fb429116a1e63301261763a3e",
+        "reviewer": "site-review-HcW_-Nb-TvZL58KGR_m74d7-7AC5f6s2Ivq8gwbJe7Q",
+        "source_sha256": "702db9175208f889b0ca6aba0879e74cb9634160d227959b588365d9b444c86b",
+        "target_digest": "2d9292134481514a67ebe35347a1aac5d558f0a55f4620e05fedc308ac36393a"
+      },
       "source": {
         "authors": [
           "Arthur J. Parzygnat",
@@ -37,7 +61,7 @@
         "revision": "882e86373d69196fb429116a1e63301261763a3e",
         "sha256": "702db9175208f889b0ca6aba0879e74cb9634160d227959b588365d9b444c86b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d9292134481514a67ebe35347a1aac5d558f0a55f4620e05fedc308ac36393a"
     }
   }
